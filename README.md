@@ -1,2 +1,0 @@
-# CineHub-ticket booking app
-
