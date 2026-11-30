@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!--
+    ============================================================================
+    FR number(s) implemented here: FR4 (Movie Details), FR6 (Show Time Selection),
+                                   FR8 (2D/3D Format), FR12 (Ratings & Reviews),
+                                   UML Display_Trailer()
+    Description: Detailed movie information page with 3-day date selector, 2D/3D toggle,
+                 multiplex showtimes grouped by theatre, YouTube trailer, and reviews.
+    ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - CinemaHub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Cinema Theme Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header Injected dynamically by common.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="page-container">
+        
+        <!-- Movie Overview -->
+        <div id="movieDetailsBox" class="movie-detail-wrap" style="margin-bottom: 2rem;">
+            <p style="color: #6b7280; text-align: center; grid-column: 1/-1;">Loading movie details...</p>
+        </div>
+
+        <!-- Showtimes & Theatres Section (FR6: Show Times, FR8: 2D & 3D Formats) -->
+        <section class="card" style="margin-bottom: 2rem; border-top: 4px solid var(--primary-red);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                    <span class="badge badge-format" style="background: var(--primary-red); color: #fff; margin-bottom: 0.35rem; display: inline-block;">
+                        Requirements: FR6 (Show Times) & FR8 (2D/3D Formats)
+                    </span>
+                    <h2 style="color: var(--primary-red); font-size: 1.5rem; font-weight: 800; margin: 0;">
+                        🎟️ <span data-i18n="heading_select_showtime">Select Show Time</span>
+                    </h2>
+                </div>
+                <p style="color: #6b7280; font-size: 0.88rem; margin: 0;">
+                    Pick screening date & format. Click a showtime to select auditorium seats.
+                </p>
+            </div>
+
+            <!-- Dynamic Showtimes Container populated by shows.js -->
+            <div id="movieShowtimesContainer"></div>
+        </section>
+
+        <!-- Video Trailer (UML Display_Trailer) -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="color: var(--primary-red); margin-bottom: 1rem;">🎬 Official Movie Trailer</h3>
+            <div style="position: relative; padding-bottom: 45%; height: 0; overflow: hidden; border-radius: var(--radius-sm); background: #000;">
+                <iframe id="trailerFrame" title="Official Movie Trailer" src="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+            </div>
+        </div>
+
+        <!-- Ratings & Reviews Section (FR12) -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem; border-bottom: 2px solid #f3f4f6; padding-bottom: 0.75rem;">
+                <div>
+                    <span class="badge badge-format" style="background: var(--primary-red); color: #fff; margin-bottom: 0.25rem; display: inline-block;">
+                        Requirement: FR12 (Ratings & Reviews)
+                    </span>
+                    <h3 style="color: var(--primary-red); margin: 0; font-size: 1.4rem; font-weight: 800;">
+                        ⭐ <span data-i18n="heading_customer_reviews">Audience Ratings & Reviews</span>
+                    </h3>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span id="reviewsAvgScoreDisplay" style="font-size: 1.2rem; font-weight: 800; color: #f59e0b;">
+                        ⭐ 4.8 / 5.0
+                    </span>
+                    <span id="reviewsCountBadge" style="background: #f3f4f6; color: #4b5563; font-size: 0.85rem; padding: 0.25rem 0.65rem; border-radius: 20px; font-weight: 600;">
+                        0 reviews
+                    </span>
+                </div>
+            </div>
+
+            <!-- 1. Sign In Notice (when user is not logged in) -->
+            <div id="reviewAuthNotice" style="display: none; background: #fffbeb; border: 1px solid #fef3c7; color: #92400e; padding: 1.25rem; border-radius: var(--radius-sm); text-align: center; margin-bottom: 1.5rem;">
+                <span style="font-size: 1.75rem; display: block; margin-bottom: 0.5rem;">🔒</span>
+                <strong style="font-size: 1.05rem; display: block; margin-bottom: 0.25rem;">Sign In Required to Leave a Review</strong>
+                <p style="font-size: 0.88rem; margin: 0 0 1rem 0; color: #78350f;">
+                    Only registered community members can rate movies and share feedback (one review per user).
+                </p>
+                <a href="login.html" class="btn-red" style="padding: 0.55rem 1.4rem; font-size: 0.9rem; display: inline-block;">
+                    Sign In to Review ➔
+                </a>
+            </div>
+
+            <!-- 2. Already Reviewed Notice (when logged-in user already submitted for this movie) -->
+            <div id="reviewAlreadyReviewedNotice" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 1rem 1.25rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; text-align: center;">
+                <span style="font-size: 1.5rem; display: block; margin-bottom: 0.35rem;">✓</span>
+                <strong style="font-size: 1rem; display: block; margin-bottom: 0.2rem;">You have already reviewed this movie!</strong>
+                <p style="font-size: 0.86rem; margin: 0; color: #15803d;">
+                    Thank you for helping other moviegoers. Per FR12 policy, each user can submit one review per movie.
+                </p>
+            </div>
+
+            <!-- 3. Review Submission Form (FR12) -->
+            <form id="reviewForm" style="display: none; background: #ffffff; padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid #e5e7eb; margin-bottom: 2rem; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+                
+                <!-- Reviewer Header -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <span style="font-size: 0.82rem; color: #6b7280; display: block;">Reviewing as:</span>
+                        <strong id="reviewerNameDisplay" style="color: #111827; font-size: 1.05rem;">User</strong>
+                    </div>
+                    <!-- Verified Attendee Badge (Optional FR12: only users who booked) -->
+                    <span id="userVerifiedAttendeeBadge" class="verified-attendee-badge" style="display: none;">
+                        ✓ Verified Ticket Holder
+                    </span>
+                </div>
+
+                <!-- Clickable 5-Star Rating Widget (FR12) -->
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label class="form-label" style="margin-bottom: 0.4rem; font-weight: 700;">
+                        Your Rating (Click stars 1-5 to rate):
+                    </label>
+                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                        <div class="star-rating-widget" id="starWidgetContainer" title="Click a star to rate from 1 to 5">
+                            <span class="star-item active" data-star="1">★</span>
+                            <span class="star-item active" data-star="2">★</span>
+                            <span class="star-item active" data-star="3">★</span>
+                            <span class="star-item active" data-star="4">★</span>
+                            <span class="star-item active" data-star="5">★</span>
+                        </div>
+                        <span id="starRatingScoreText" class="star-rating-score-text">5 / 5 - Masterpiece!</span>
+                    </div>
+                    <input type="hidden" id="selectedRatingInput" value="5">
+                </div>
+
+                <!-- Review Textbox with 300 char counter (FR12) -->
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                    <label class="form-label" for="reviewCommentInput" style="font-weight: 700;">
+                        Your Review Comments (Max 300 characters):
+                    </label>
+                    <textarea id="reviewCommentInput" class="form-control" rows="3" maxlength="300" 
+                              placeholder="What did you think of the direction, story, performances, and cinematography? (Max 300 characters)..." 
+                              style="line-height: 1.6; resize: vertical;"></textarea>
+                    <span id="reviewCharCounter" class="review-char-count">0 / 300 characters</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="button" id="btnSubmitReview" class="btn-red" data-i18n="btn_submit_review" style="padding: 0.7rem 1.6rem; font-size: 0.95rem; font-weight: 700;">
+                    Submit Review (FR12)
+                </button>
+            </form>
+
+            <!-- Reviews List Container -->
+            <div id="reviewsList"></div>
+        </div>
+    </main>
+
+    <!-- Shared Footer Injected by common.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Application JavaScript Files -->
+    <script src="js/common.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/shows.js"></script>
+    <script src="js/reviews.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const movieId = params.get('id') || '1';
+
+            // Fetch and render movie details
+            Common.apiCall('/api/movies/' + movieId)
+                .then(function(movie) {
+                    document.title = movie.movieName + " - CinemaHub";
+                    const container = document.getElementById('movieDetailsBox');
+                    container.innerHTML = `
+                        <div>
+                            <img src="${movie.posterUrl}" alt="${movie.movieName}" class="detail-poster" onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600'">
+                        </div>
+                        <div class="detail-content">
+                            <h1>${movie.movieName}</h1>
+                            <div class="detail-badges">
+                                <span class="badge-pill" id="detailRatingBadge">⭐ ${movie.rating} / 5.0</span>
+                                <span class="badge-pill">🎬 ${movie.genre}</span>
+                                <span class="badge-pill">⏱️ ${movie.showTime || 150} mins</span>
+                                <span class="badge-pill">🌐 ${movie.language}</span>
+                                <span class="badge-pill">🎥 ${movie.formatType || '2D/3D'}</span>
+                            </div>
+                            <h3 style="color: #374151; margin-bottom: 0.5rem; font-size: 1.1rem;">Synopsis</h3>
+                            <p style="color: #4b5563; line-height: 1.7; margin-bottom: 1.5rem; font-size: 1rem;">${movie.description}</p>
+                            <a href="#movieShowtimesContainer" class="btn-red" style="padding: 0.85rem 2rem; font-size: 1.05rem;">🎟️ Select Showtime Below</a>
+                        </div>
+                    `;
+
+                    // Set trailer embed
+                    let trailerUrl = movie.trailerUrl;
+                    if (trailerUrl && trailerUrl.includes('watch?v=')) {
+                        trailerUrl = trailerUrl.replace('watch?v=', 'embed/');
+                    }
+                    const frame = document.getElementById('trailerFrame');
+                    if (frame) frame.src = trailerUrl;
+                })
+                .catch(function(err) {
+                    document.getElementById('movieDetailsBox').innerHTML = '<p style="color: red;">Failed to load movie details.</p>';
+                });
+
+            // Load Showtimes & Theatres for this movie (FR6 & FR8)
+            ShowsModule.loadShowsForMovie(movieId, 'movieShowtimesContainer');
+
+            // Listen for location changes from the header to refresh showtimes dynamically
+            window.addEventListener('locationChanged', function() {
+                ShowsModule.loadShowsForMovie(movieId, 'movieShowtimesContainer');
+            });
+            window.addEventListener('cityChanged', function() {
+                ShowsModule.loadShowsForMovie(movieId, 'movieShowtimesContainer');
+            });
+
+            // Initialize reviews module (FR12)
+            ReviewsModule.init(movieId);
+
+            // Pre-fill reviewer name if user is logged in
+            const user = Common.getUser();
+            if (user) {
+                const nameInput = document.getElementById('reviewerName');
+                if (nameInput) {
+                    nameInput.value = user.name;
+                    nameInput.readOnly = true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

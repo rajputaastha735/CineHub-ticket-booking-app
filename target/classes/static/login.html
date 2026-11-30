@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+    ============================================================================
+    FR number(s) implemented here: FR2 (Existing User Login & Session Authentication)
+    Description: Dedicated Customer Sign-In page.
+                 Features real-time input validation, inline feedback, redirect
+                 handling for protected booking screens, and demo credentials.
+    ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login - CinemaHub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Cinema Theme Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header Injected dynamically by common.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="page-container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 2rem 1rem;">
+        
+        <!-- Login Form Card -->
+        <div class="form-card" style="max-width: 480px; width: 100%;">
+            
+            <!-- Requirement Badge & Header -->
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <span class="badge badge-format" style="background: var(--primary-red); color: #fff; margin-bottom: 0.5rem; display: inline-block;">
+                    Requirement: FR2
+                </span>
+                <h2 data-i18n="heading_login" style="color: var(--primary-red); font-size: 1.7rem; font-weight: 800; margin-bottom: 0.25rem;">
+                    Sign In to CinemaHub
+                </h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Access movie tickets, book seats, and manage your refreshments.
+                </p>
+            </div>
+
+            <!-- Redirect Alert (Appears when redirected from booking or payment page) -->
+            <div id="redirectNotice" style="display: none; background: #fffbeb; border: 1px solid #fef3c7; color: #92400e; padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.88rem; margin-bottom: 1.25rem;">
+                🔒 <strong>Login Required:</strong> Please sign in to complete your movie ticket booking.
+            </div>
+
+            <!-- Sign-In Form -->
+            <form id="loginForm" novalidate>
+                
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address <span style="color: #dc2626;">*</span></label>
+                    <input type="email" id="email" class="form-control" placeholder="e.g. aastha@example.com" autocomplete="email" required>
+                    <div class="inline-error" id="loginEmailError">Please enter your registered email.</div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label class="form-label" for="password">Password <span style="color: #dc2626;">*</span></label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                    <div class="inline-error" id="loginPasswordError">Please enter your password.</div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="btnLoginSubmit" class="btn-red" data-i18n="nav_login" style="width: 100%; padding: 0.85rem; font-size: 1.05rem; margin-top: 0.5rem;">
+                    Sign In (FR2)
+                </button>
+            </form>
+
+            <!-- Quick Demo Credentials Box for Viva Examiners -->
+            <div style="background: #fdf2f2; border: 1px dashed #f87171; border-radius: var(--radius-sm); padding: 0.85rem; margin-top: 1.5rem; font-size: 0.82rem; color: #7f1d1d;">
+                <strong>💡 Quick Demo Accounts (Click to Fill):</strong><br>
+                <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" class="btn-outline-red" style="font-size: 0.75rem; padding: 0.3rem 0.6rem;" onclick="fillDemoCredentials('aastha@example.com', 'password123')">
+                        Fill Demo 1 (Aastha)
+                    </button>
+                    <button type="button" class="btn-outline-red" style="font-size: 0.75rem; padding: 0.3rem 0.6rem;" onclick="fillDemoCredentials('rahul@example.com', 'password123')">
+                        Fill Demo 2 (Rahul)
+                    </button>
+                </div>
+            </div>
+
+            <!-- New User Register Link -->
+            <div style="text-align: center; margin-top: 1.5rem; font-size: 0.92rem; color: #6b7280;">
+                Don't have an account? 
+                <a href="register.html" style="color: var(--primary-red); font-weight: 700; text-decoration: none;">
+                    Create an account here &rarr;
+                </a>
+            </div>
+
+            <!-- Viva Educational Note -->
+            <div style="margin-top: 1.5rem; padding: 0.75rem; background: #fff8f8; border: 1px dashed #fca5a5; border-radius: var(--radius-sm); font-size: 0.8rem; color: #7f1d1d;">
+                <strong>Viva Note (FR2):</strong> On login, the backend hashes the input password using Java <code>MessageDigest</code> SHA-256 and compares it with the database. If correct, it generates a random UUID session token kept in an in-memory <code>HashMap</code> in <code>AuthService</code>.
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Shared Footer Injected by common.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Demo credentials auto-fill helper for viva demonstration
+        function fillDemoCredentials(email, pass) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = pass;
+            Common.showToast('Demo credentials filled: ' + email, 'info');
+        }
+
+        // Show notice if redirected from a protected booking screen
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('redirect')) {
+                const notice = document.getElementById('redirectNotice');
+                if (notice) notice.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

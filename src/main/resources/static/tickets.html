@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+    ============================================================================
+    FR number(s) implemented here: FR9 (Ticket Delivery/Print),
+                                   FR10 (Ticket Cancellation & Refund Policy)
+    Description: My Bookings & Admission Passes screen featuring Upcoming and Cancelled
+                 sections, generated QR codes, print stylesheet, and a refund confirmation
+                 modal showing refund calculations BEFORE confirming.
+    ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings & Tickets - CinemaHub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header Injected by common.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="page-container">
+        <!-- New Booking Confirmation Banner (Shown when arriving from payment) -->
+        <div id="bookingSuccessBanner" style="display: none; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h2 style="color: #065f46; font-size: 1.35rem; font-weight: 800; margin: 0 0 0.25rem 0;">
+                        🎉 Payment Confirmed! Your Admission Tickets are Ready
+                    </h2>
+                    <p style="color: #047857; font-size: 0.9rem; margin: 0;">
+                        Present these digital admission passes or scan the QR code at the cinema entrance turnstile.
+                    </p>
+                </div>
+                <div class="no-print" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="btn-red" onclick="window.print()" data-i18n="btn_download_ticket" style="padding: 0.55rem 1.1rem; font-size: 0.9rem;">
+                        🖨️ Download / Print
+                    </button>
+                    <button class="btn-outline-red" onclick="TicketsModule.openOutboxModal()" style="padding: 0.55rem 1.1rem; font-size: 0.9rem; background: #fff;">
+                        📬 View Outbox Log (FR9)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Title & Header Actions -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <span class="badge badge-format" style="background: var(--primary-red); color: #fff; margin-bottom: 0.35rem; display: inline-block;">
+                    Requirements: FR9 (Ticket Delivery/Print) & FR10 (Cancellation/Refund)
+                </span>
+                <h1 class="page-title" style="margin: 0;">🎟️ <span data-i18n="heading_my_bookings">My Bookings</span></h1>
+                <p class="page-subtitle" style="margin-top: 0.3rem;">
+                    Access your official movie tickets, send passes via Email/WhatsApp, print physical passes, or manage cancellations.
+                </p>
+            </div>
+            <div class="no-print" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn-outline-red" onclick="TicketsModule.openOutboxModal()" style="font-size: 0.88rem; padding: 0.5rem 1rem;">
+                    📬 View Outbox Table (FR9)
+                </button>
+                <button class="btn-red" onclick="window.print()" data-i18n="btn_download_ticket" style="font-size: 0.88rem; padding: 0.5rem 1.1rem;">
+                    🖨️ Download / Print
+                </button>
+            </div>
+        </div>
+
+        <!-- Cancellation Policy Notice (FR10 Constant Table) -->
+        <div class="card policy-box" style="background: #fdf2f2; border: 1px solid #fecaca; padding: 1.25rem; margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                <strong style="color: var(--primary-red); font-size: 1.05rem;">
+                    📋 <span data-i18n="heading_cancellation_policy">Ticket Cancellation Policy</span>:
+                </strong>
+                <span style="font-size: 0.78rem; background: #fee2e2; color: var(--primary-red); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 700;">
+                    3-Tier Rule
+                </span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; font-size: 0.88rem; margin-top: 0.5rem;">
+                <div style="background: #ffffff; padding: 0.6rem 0.8rem; border-radius: 6px; border-left: 4px solid #10b981; border-top: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                    <strong data-i18n="policy_tier1_title" style="color: #065f46; display: block; font-size: 0.9rem;">> 24 Hours Before Show</strong>
+                    <span data-i18n="policy_tier1_desc" style="color: #4b5563;">90% Refund (10% fee retained)</span>
+                </div>
+                <div style="background: #ffffff; padding: 0.6rem 0.8rem; border-radius: 6px; border-left: 4px solid #f59e0b; border-top: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                    <strong data-i18n="policy_tier2_title" style="color: #b45309; display: block; font-size: 0.9rem;">2 to 24 Hours Before Show</strong>
+                    <span data-i18n="policy_tier2_desc" style="color: #4b5563;">50% Refund (50% fee retained)</span>
+                </div>
+                <div style="background: #ffffff; padding: 0.6rem 0.8rem; border-radius: 6px; border-left: 4px solid #ef4444; border-top: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;">
+                    <strong data-i18n="policy_tier3_title" style="color: #b91c1c; display: block; font-size: 0.9rem;">< 2 Hours Before Show</strong>
+                    <span data-i18n="policy_tier3_desc" style="color: #4b5563;">No cancellation allowed (0%)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs: Upcoming vs Cancelled (FR10) -->
+        <div class="no-print" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">
+            <button id="tabUpcoming" class="format-btn active" onclick="TicketsModule.switchSection('UPCOMING')" style="font-size: 0.95rem; padding: 0.5rem 1.2rem;">
+                🎟️ <span data-i18n="tab_upcoming">Upcoming Screenings</span> (<span id="countUpcoming">0</span>)
+            </button>
+            <button id="tabCancelled" class="format-btn" onclick="TicketsModule.switchSection('CANCELLED')" style="font-size: 0.95rem; padding: 0.5rem 1.2rem;">
+                📜 <span data-i18n="tab_cancelled">Cancelled & Refunded History</span> (<span id="countCancelled">0</span>)
+            </button>
+            <button id="tabAll" class="format-btn" onclick="TicketsModule.switchSection('ALL')" style="font-size: 0.95rem; padding: 0.5rem 1.2rem;">
+                <span data-i18n="tab_all_bookings">All Bookings</span>
+            </button>
+        </div>
+
+        <!-- Bookings & Tickets Container rendered by tickets.js -->
+        <div id="ticketsContainer">
+            <p style="text-align: center; color: #6b7280; padding: 3rem 1rem;">Loading your admission tickets...</p>
+        </div>
+    </main>
+
+    <!-- FR10: Cancellation Confirmation Modal with Pre-Calculated Refund -->
+    <div id="cancelModal" class="payment-overlay" style="display: none;">
+        <div class="payment-modal-card" style="max-width: 520px; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fee2e2; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+                <h3 style="color: var(--primary-red); margin: 0; font-size: 1.25rem;">
+                    ⚠️ Confirm Ticket Cancellation (FR10)
+                </h3>
+                <button onclick="TicketsModule.closeCancelModal()" style="border: none; background: #fee2e2; color: var(--primary-red); width: 30px; height: 30px; border-radius: 50%; font-weight: 800; cursor: pointer;">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Dynamic content populated by calculateRefundPreview() -->
+            <div id="cancelModalContent">
+                <p style="color: #6b7280;">Calculating refund per policy...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outbox Log Modal for Viva Demonstration (FR9) -->
+    <div id="outboxModal" class="payment-overlay" style="display: none;">
+        <div class="payment-modal-card" style="max-width: 650px; text-align: left; max-height: 85vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f3f4f6; padding-bottom: 0.75rem; margin-bottom: 1rem;">
+                <div>
+                    <h3 style="color: var(--primary-red); margin: 0; font-size: 1.25rem;">
+                        📬 Simulated Delivery Outbox Log (FR9)
+                    </h3>
+                    <p style="color: #6b7280; font-size: 0.82rem; margin: 0.2rem 0 0 0;">
+                        Live database records from the <code>outbox</code> table.
+                    </p>
+                </div>
+                <button onclick="TicketsModule.closeOutboxModal()" style="border: none; background: #fee2e2; color: var(--primary-red); width: 30px; height: 30px; border-radius: 50%; font-weight: 800; cursor: pointer;">
+                    ✕
+                </button>
+            </div>
+
+            <div id="outboxModalContent">
+                <p style="color: #6b7280;">Fetching outbox records...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Footer Injected by common.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/common.js?v=2"></script>
+    <script src="js/language.js?v=2"></script>
+    <script src="js/tickets.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const link = document.getElementById('nav-tickets');
+            if (link) link.classList.add('active');
+            TicketsModule.init();
+        });
+    </script>
+</body>
+</html>

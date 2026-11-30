@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<!--
+    ============================================================================
+    FR number(s) implemented here: FR7 (Payment - Card, UPI, NetBanking), UML REFRESHMENT CART
+    Description: Secure payment processing screen with method tabs, validation,
+                 loading spinner, and success confirmation animation.
+    ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - CinemaHub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header Injected by common.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="page-container">
+        <!-- Page Header -->
+        <div style="margin-bottom: 1.75rem;">
+            <span class="badge badge-format" style="background: var(--primary-red); color: #fff; margin-bottom: 0.35rem; display: inline-block;">
+                Requirement: FR7 (Payment Processing via Simulated Gateway)
+            </span>
+            <h1 class="page-title" style="margin: 0;">💳 Secure Checkout & Payment</h1>
+            <p class="page-subtitle" style="margin-top: 0.35rem;">
+                Review your booking summary, add cinema snacks, and complete payment using Card, UPI, or Net Banking.
+            </p>
+        </div>
+
+        <div class="checkout-layout-grid">
+            <!-- Left Column: Refreshments & Payment Options -->
+            <div>
+                <!-- Refreshments & Concessions Box (UML PRODUCTS & REFRESHMENT CART) -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <h3 style="color: var(--primary-red); margin: 0;">🍿 Add Cinema Refreshments</h3>
+                        <span style="font-size: 0.8rem; background: #fef2f2; color: var(--primary-red); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">
+                            Optional
+                        </span>
+                    </div>
+                    <p style="color: #6b7280; font-size: 0.88rem; margin-bottom: 1.25rem;">
+                        Delivered hot and fresh directly to your seat during intermission.
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem;">
+                        <label style="display: flex; gap: 0.75rem; align-items: center; background: #f9fafb; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid #e5e7eb; cursor: pointer;">
+                            <input type="checkbox" class="food-checkbox" data-name="Caramel Popcorn (Large)" data-price="280">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; color: #1f2937;">🍿 Caramel Popcorn</strong>
+                                <span style="font-size: 0.82rem; color: #6b7280;">Rs. 280 (Large)</span>
+                            </div>
+                        </label>
+
+                        <label style="display: flex; gap: 0.75rem; align-items: center; background: #f9fafb; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid #e5e7eb; cursor: pointer;">
+                            <input type="checkbox" class="food-checkbox" data-name="Cheese Popcorn (Regular)" data-price="220">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; color: #1f2937;">🧀 Cheese Popcorn</strong>
+                                <span style="font-size: 0.82rem; color: #6b7280;">Rs. 220 (Regular)</span>
+                            </div>
+                        </label>
+
+                        <label style="display: flex; gap: 0.75rem; align-items: center; background: #f9fafb; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid #e5e7eb; cursor: pointer;">
+                            <input type="checkbox" class="food-checkbox" data-name="Mexican Salsa Nachos" data-price="210">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; color: #1f2937;">🌮 Salsa Nachos</strong>
+                                <span style="font-size: 0.82rem; color: #6b7280;">Rs. 210</span>
+                            </div>
+                        </label>
+
+                        <label style="display: flex; gap: 0.75rem; align-items: center; background: #f9fafb; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid #e5e7eb; cursor: pointer;">
+                            <input type="checkbox" class="food-checkbox" data-name="Coca Cola Zero (500ml)" data-price="120">
+                            <div>
+                                <strong style="font-size: 0.9rem; display: block; color: #1f2937;">🥤 Coca Cola Zero</strong>
+                                <span style="font-size: 0.82rem; color: #6b7280;">Rs. 120 (500ml)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection (FR7: Card, UPI, Net Banking) -->
+                <div class="card">
+                    <h3 style="color: var(--primary-red); margin-bottom: 0.35rem;">Choose Payment Method</h3>
+                    <p style="color: #6b7280; font-size: 0.88rem; margin-bottom: 1.25rem;">
+                        Select your preferred payment channel to simulate secure authorization.
+                    </p>
+
+                    <!-- Payment Tabs (CARD, UPI, NET_BANKING) -->
+                    <div class="payment-tabs" id="paymentTabs">
+                        <button type="button" class="payment-tab-btn active" data-method="CARD" data-i18n="tab_card">
+                            💳 Credit / Debit Card
+                        </button>
+                        <button type="button" class="payment-tab-btn" data-method="UPI" data-i18n="tab_upi">
+                            📱 UPI (GPay / PhonePe / Paytm)
+                        </button>
+                        <button type="button" class="payment-tab-btn" data-method="NET_BANKING" data-i18n="tab_net_banking">
+                            🏦 Net Banking
+                        </button>
+                    </div>
+
+                    <!-- 1. Card Payment Form -->
+                    <div id="cardFields">
+                        <div class="form-group">
+                            <label class="form-label" for="cardName" data-i18n="label_name_on_card">Name on Card</label>
+                            <input type="text" id="cardName" class="form-control" placeholder="Name as displayed on card" value="Aastha Rajput">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cardNumber" data-i18n="label_card_number">Card Number (16 Digits)</label>
+                            <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" value="4532 8901 2345 6789">
+                            <span style="font-size: 0.78rem; color: #6b7280; margin-top: 3px; display: block;">
+                                Accepts any valid 16-digit Visa, MasterCard, or RuPay number.
+                            </span>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="cardExpiry" data-i18n="label_expiry">Expiry Date (MM/YY)</label>
+                                <input type="text" id="cardExpiry" class="form-control" placeholder="12/28" maxlength="5" value="12/28">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="cardCvv" data-i18n="label_cvv">CVV Code (3 Digits)</label>
+                                <input type="password" id="cardCvv" class="form-control" placeholder="***" maxlength="3" value="123">
+                            </div>
+                        </div>
+
+                        <!-- Security Notice regarding Card & CVV storage -->
+                        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-sm); padding: 0.75rem 1rem; margin-top: 0.5rem; display: flex; gap: 0.75rem; align-items: center;">
+                            <span style="font-size: 1.25rem;">🔒</span>
+                            <span style="font-size: 0.8rem; color: #166534; line-height: 1.4;">
+                                <strong>PCI-DSS Compliant:</strong> For your security, our simulated gateway never stores your full card number or CVV. Only masked digits (e.g. ************6789) are saved.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 2. UPI Fields (QR Code & VPA ID) -->
+                    <div id="upiFields" style="display: none;">
+                        <!-- UPI Mode Sub-Tabs (Scan QR Code vs Enter UPI ID) -->
+                        <div class="upi-mode-switch" style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; background: #f3f4f6; padding: 4px; border-radius: var(--radius-sm);">
+                            <button type="button" id="btnUpiModeQr" class="upi-mode-btn active" onclick="PaymentModule.setUpiMode('QR')" style="flex: 1; padding: 0.55rem 0.75rem; border: none; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; background: #ffffff; color: var(--primary-red); box-shadow: 0 2px 4px rgba(0,0,0,0.06); transition: var(--transition);">
+                                <span>📱</span> <span>Scan UPI QR Code</span>
+                            </button>
+                            <button type="button" id="btnUpiModeId" class="upi-mode-btn" onclick="PaymentModule.setUpiMode('ID')" style="flex: 1; padding: 0.55rem 0.75rem; border: none; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; background: transparent; color: #4b5563; transition: var(--transition);">
+                                <span>💬</span> <span>Enter UPI ID / VPA</span>
+                            </button>
+                        </div>
+
+                        <!-- 2A. UPI QR Code Mode Panel -->
+                        <div id="upiQrPanel" style="display: block;">
+                            <div class="upi-qr-card" style="background: #ffffff; border: 2px dashed #cbd5e1; border-radius: var(--radius-md); padding: 1.5rem 1rem; text-align: center; margin-bottom: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                                <div style="font-weight: 800; font-size: 1.05rem; color: #1f2937; margin-bottom: 0.25rem;">
+                                    Scan & Pay with any UPI App
+                                </div>
+                                <div style="font-size: 0.8rem; color: #6b7280; margin-bottom: 1rem;">
+                                    Google Pay • PhonePe • Paytm • BHIM • CRED • Any UPI Banking App
+                                </div>
+
+                                <!-- Dynamic QR Code Container -->
+                                <div id="upiQrContainer" style="display: inline-block; background: #ffffff; padding: 0.85rem; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 0.85rem;">
+                                    <!-- Rendered dynamically by PaymentModule.renderUpiQr() -->
+                                </div>
+
+                                <!-- Amount & Payee Badge -->
+                                <div style="display: flex; justify-content: center; margin-bottom: 0.75rem;">
+                                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.6rem 1.25rem; display: inline-flex; align-items: center; gap: 1rem;">
+                                        <div style="text-align: left;">
+                                            <div style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Payable Amount</div>
+                                            <div id="upiQrPayableAmount" style="font-size: 1.2rem; font-weight: 800; color: var(--primary-red);">Rs. 0</div>
+                                        </div>
+                                        <div style="width: 1px; height: 32px; background: #cbd5e1;"></div>
+                                        <div style="text-align: left;">
+                                            <div style="font-size: 0.7rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Merchant Payee</div>
+                                            <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b;">CinemaHub Multiplex</div>
+                                            <div style="font-size: 0.72rem; color: #64748b;">cinemahub.pay@oksbi</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 0.45rem; font-size: 0.82rem; color: #059669; font-weight: 600;">
+                                    <span class="live-pulse-dot" style="display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span>
+                                    <span>UPI QR is live and ready for scan. Click 'Pay & Confirm Booking' below.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2B. UPI ID / VPA Mode Panel -->
+                        <div id="upiIdPanel" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label" for="upiId" data-i18n="label_upi_id">Virtual Payment Address / UPI ID (name@bank)</label>
+                                <input type="text" id="upiId" class="form-control" placeholder="e.g. aastha@oksbi or 9876543210@paytm" value="aastha@oksbi">
+                                <span style="font-size: 0.8rem; color: #6b7280; margin-top: 4px; display: block;">
+                                    Format: <strong>username@bank</strong> (e.g. Google Pay, PhonePe, Paytm, BHIM)
+                                </span>
+                            </div>
+
+                            <!-- Quick Bank Handle Helpers -->
+                            <div style="margin-top: 0.75rem; margin-bottom: 1.25rem;">
+                                <span style="font-size: 0.8rem; color: #6b7280; display: block; margin-bottom: 0.4rem;">Quick Handles:</span>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                    <span class="upi-pill" onclick="PaymentModule.fillUpiHandle('@oksbi')">@oksbi</span>
+                                    <span class="upi-pill" onclick="PaymentModule.fillUpiHandle('@okhdfcbank')">@okhdfcbank</span>
+                                    <span class="upi-pill" onclick="PaymentModule.fillUpiHandle('@paytm')">@paytm</span>
+                                    <span class="upi-pill" onclick="PaymentModule.fillUpiHandle('@ybl')">@ybl</span>
+                                    <span class="upi-pill" onclick="PaymentModule.fillUpiHandle('@icici')">@icici</span>
+                                </div>
+                            </div>
+
+                            <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 0.75rem 1rem; display: flex; gap: 0.75rem; align-items: center;">
+                                <span style="font-size: 1.25rem;">⚡</span>
+                                <span style="font-size: 0.82rem; color: #1e40af;">
+                                    A simulated payment request authorization will be processed immediately upon submission.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Net Banking Fields -->
+                    <div id="netBankingFields" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label" for="bankName" data-i18n="label_select_bank">Select Financial Institution</label>
+                            <select id="bankName" class="form-control">
+                                <option value="State Bank of India">State Bank of India (SBI)</option>
+                                <option value="HDFC Bank">HDFC Bank</option>
+                                <option value="ICICI Bank">ICICI Bank</option>
+                                <option value="Axis Bank">Axis Bank</option>
+                                <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                                <option value="Punjab National Bank">Punjab National Bank (PNB)</option>
+                                <option value="Bank of Baroda">Bank of Baroda</option>
+                                <option value="Canara Bank">Canara Bank</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="accountHolderName" data-i18n="label_name_on_card">Account Holder Name</label>
+                            <input type="text" id="accountHolderName" class="form-control" placeholder="Name as per bank records" value="Aastha Rajput">
+                        </div>
+
+                        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 0.75rem 1rem; display: flex; gap: 0.75rem; align-items: center;">
+                            <span style="font-size: 1.25rem;">🏛️</span>
+                            <span style="font-size: 0.82rem; color: #1e40af;">
+                                Secure redirection to the selected bank's simulated Net Banking gateway.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary Box (Sticky) -->
+            <div class="card" style="position: sticky; top: 90px; border-top: 4px solid var(--primary-red);">
+                <h3 style="color: #374151; margin-bottom: 1rem; font-size: 1.2rem; font-weight: 800;">
+                    🎟️ <span data-i18n="heading_order_summary">Booking Summary</span>
+                </h3>
+
+                <!-- Summary Container Populated by payment.js -->
+                <div id="orderSummaryBox">
+                    <p style="color: #6b7280; text-align: center; padding: 1.5rem 0;">Loading order details...</p>
+                </div>
+
+                <!-- Pay Button -->
+                <button id="btnPayNow" class="btn-red" data-i18n="btn_pay_securely" style="width: 100%; padding: 0.95rem; font-size: 1.05rem; margin-top: 1.25rem;">
+                    Pay Securely ➔
+                </button>
+
+                <p style="text-align: center; color: #9ca3af; font-size: 0.78rem; margin-top: 0.75rem;">
+                    🔒 Safe & Secure 256-Bit SSL Payment
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simulated Gateway Overlay: Loading Spinner & Success Animation -->
+    <div id="paymentOverlay" class="payment-overlay">
+        <div class="payment-modal-card">
+            <!-- Phase 1: Loading Spinner -->
+            <div id="gatewaySpinnerState">
+                <div class="gateway-spinner"></div>
+                <h3 id="gatewayTitle" style="color: var(--primary-red); margin-bottom: 0.4rem; font-size: 1.3rem;">
+                    Connecting to Payment Gateway...
+                </h3>
+                <p id="gatewaySubtext" style="color: #6b7280; font-size: 0.88rem; margin-bottom: 1.25rem; line-height: 1.5;">
+                    Simulating secure card / banking network verification...
+                </p>
+                <span style="font-size: 0.8rem; background: #fee2e2; color: var(--primary-red); padding: 0.35rem 0.85rem; border-radius: 9999px; font-weight: 700;">
+                    🔒 256-Bit SSL Encrypted
+                </span>
+            </div>
+
+            <!-- Phase 2: Success Animation -->
+            <div id="gatewaySuccessState" style="display: none;">
+                <div class="success-checkmark-box">
+                    <svg class="checkmark-svg" viewBox="0 0 52 52">
+                        <path d="M14 27 l8 8 l16 -16"></path>
+                    </svg>
+                </div>
+                <h3 style="color: #065f46; font-size: 1.45rem; font-weight: 800; margin-bottom: 0.35rem;">
+                    Payment Successful!
+                </h3>
+                <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 1.25rem;">
+                    Your booking is confirmed and tickets are ready!
+                </p>
+                <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 1.25rem;">
+                    <span style="font-size: 0.8rem; color: #6b7280; display: block; margin-bottom: 2px;">Booking Confirmation Code</span>
+                    <strong id="successBookingRef" style="font-size: 1.25rem; color: var(--primary-red); letter-spacing: 1px;">BK-1001</strong>
+                </div>
+                <p style="font-size: 0.82rem; color: #9ca3af;">
+                    Redirecting to your admission tickets...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Footer Injected by common.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/common.js?v=2"></script>
+    <script src="js/language.js?v=2"></script>
+    <script src="js/payment.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            PaymentModule.init();
+        });
+    </script>
+</body>
+</html>

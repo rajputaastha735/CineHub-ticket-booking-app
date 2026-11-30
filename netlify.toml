@@ -1,0 +1,17 @@
+# ==============================================================================
+# Netlify Configuration for CinemaHub
+# ==============================================================================
+
+[build]
+  # Tell Netlify where the frontend HTML/CSS/JS files are located
+  publish = "src/main/resources/static"
+
+# NOTE: Netlify is a static hosting platform and cannot run Java / Spring Boot.
+# To connect this frontend to your live Spring Boot backend (e.g. deployed on Render/Railway),
+# uncomment the proxy rule below and replace with your backend URL:
+
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://your-backend-app.onrender.com/api/:splat"
+#   status = 200
+#   force = true

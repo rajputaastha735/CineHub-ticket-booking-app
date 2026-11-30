@@ -1,0 +1,1379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.moviebooking.service.CancellationServiceTest" time="0.372" tests="5" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\COLLEGE\Sem 3\Fundamentals of SDLC\Cinema ticket booking (SDF)\target\test-classes;C:\COLLEGE\Sem 3\Fundamentals of SDLC\Cinema ticket booking (SDF)\target\classes;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.2.5\spring-boot-starter-web-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter\3.2.5\spring-boot-starter-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot\3.2.5\spring-boot-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.2.5\spring-boot-autoconfigure-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.2.5\spring-boot-starter-logging-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\AASTHA RAJPUT\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.21.1\log4j-to-slf4j-2.21.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\logging\log4j\log4j-api\2.21.1\log4j-api-2.21.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\slf4j\jul-to-slf4j\2.0.13\jul-to-slf4j-2.0.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.2.5\spring-boot-starter-json-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.4\jackson-databind-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.4\jackson-annotations-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.4\jackson-core-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.15.4\jackson-datatype-jdk8-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.15.4\jackson-datatype-jsr310-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.15.4\jackson-module-parameter-names-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.2.5\spring-boot-starter-tomcat-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.20\tomcat-embed-core-10.1.20.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.20\tomcat-embed-el-10.1.20.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.20\tomcat-embed-websocket-10.1.20.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-web\6.1.6\spring-web-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-beans\6.1.6\spring-beans-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\io\micrometer\micrometer-observation\1.12.5\micrometer-observation-1.12.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\io\micrometer\micrometer-commons\1.12.5\micrometer-commons-1.12.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-webmvc\6.1.6\spring-webmvc-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-aop\6.1.6\spring-aop-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-context\6.1.6\spring-context-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-expression\6.1.6\spring-expression-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.2.5\spring-boot-starter-data-jpa-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-aop\3.2.5\spring-boot-starter-aop-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\aspectj\aspectjweaver\1.9.22\aspectjweaver-1.9.22.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.2.5\spring-boot-starter-jdbc-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\zaxxer\HikariCP\5.0.1\HikariCP-5.0.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-jdbc\6.1.6\spring-jdbc-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\hibernate\orm\hibernate-core\6.4.4.Final\hibernate-core-6.4.4.Final.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\hibernate\common\hibernate-commons-annotations\6.0.6.Final\hibernate-commons-annotations-6.0.6.Final.jar;C:\Users\AASTHA RAJPUT\.m2\repository\io\smallrye\jandex\3.1.2\jandex-3.1.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\classmate\1.6.0\classmate-1.6.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\bytebuddy\byte-buddy\1.14.13\byte-buddy-1.14.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\data\spring-data-jpa\3.2.5\spring-data-jpa-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\data\spring-data-commons\3.2.5\spring-data-commons-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-orm\6.1.6\spring-orm-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-tx\6.1.6\spring-tx-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\slf4j\slf4j-api\2.0.13\slf4j-api-2.0.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-aspects\6.1.6\spring-aspects-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.2.5\spring-boot-starter-test-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-test\3.2.5\spring-boot-test-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.2.5\spring-boot-test-autoconfigure-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\assertj\assertj-core\3.24.2\assertj-core-3.24.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\awaitility\awaitility\4.2.1\awaitility-4.2.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\mockito\mockito-core\5.7.0\mockito-core-5.7.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.13\byte-buddy-agent-1.14.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\mockito\mockito-junit-jupiter\5.7.0\mockito-junit-jupiter-5.7.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\skyscreamer\jsonassert\1.5.1\jsonassert-1.5.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-core\6.1.6\spring-core-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-jcl\6.1.6\spring-jcl-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-test\6.1.6\spring-test-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;"/>
+    <property name="java.vm.vendor" value="Microsoft"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://www.microsoft.com"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.boot.library.path" value="C:\Users\AASTHA RAJPUT\.jdks\jdk-21\bin"/>
+    <property name="sun.java.command" value="C:\Users\AASTHA RAJPUT\AppData\Local\Temp\surefire7958324714730522861\surefirebooter-20261126111213295_3.jar C:\Users\AASTHA RAJPUT\AppData\Local\Temp\surefire7958324714730522861 2026-11-26T11-12-12_985-jvmRun1 surefire-20261126111213295_1tmp surefire_0-20261126111213295_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\COLLEGE\Sem 3\Fundamentals of SDLC\Cinema ticket booking (SDF)\target\test-classes;C:\COLLEGE\Sem 3\Fundamentals of SDLC\Cinema ticket booking (SDF)\target\classes;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.2.5\spring-boot-starter-web-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter\3.2.5\spring-boot-starter-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot\3.2.5\spring-boot-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.2.5\spring-boot-autoconfigure-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.2.5\spring-boot-starter-logging-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\AASTHA RAJPUT\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.21.1\log4j-to-slf4j-2.21.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\logging\log4j\log4j-api\2.21.1\log4j-api-2.21.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\slf4j\jul-to-slf4j\2.0.13\jul-to-slf4j-2.0.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.2.5\spring-boot-starter-json-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.4\jackson-databind-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.4\jackson-annotations-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.4\jackson-core-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.15.4\jackson-datatype-jdk8-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.15.4\jackson-datatype-jsr310-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.15.4\jackson-module-parameter-names-2.15.4.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.2.5\spring-boot-starter-tomcat-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.20\tomcat-embed-core-10.1.20.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.20\tomcat-embed-el-10.1.20.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.20\tomcat-embed-websocket-10.1.20.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-web\6.1.6\spring-web-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-beans\6.1.6\spring-beans-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\io\micrometer\micrometer-observation\1.12.5\micrometer-observation-1.12.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\io\micrometer\micrometer-commons\1.12.5\micrometer-commons-1.12.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-webmvc\6.1.6\spring-webmvc-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-aop\6.1.6\spring-aop-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-context\6.1.6\spring-context-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-expression\6.1.6\spring-expression-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.2.5\spring-boot-starter-data-jpa-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-aop\3.2.5\spring-boot-starter-aop-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\aspectj\aspectjweaver\1.9.22\aspectjweaver-1.9.22.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.2.5\spring-boot-starter-jdbc-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\zaxxer\HikariCP\5.0.1\HikariCP-5.0.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-jdbc\6.1.6\spring-jdbc-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\hibernate\orm\hibernate-core\6.4.4.Final\hibernate-core-6.4.4.Final.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\jboss\logging\jboss-logging\3.5.3.Final\jboss-logging-3.5.3.Final.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\hibernate\common\hibernate-commons-annotations\6.0.6.Final\hibernate-commons-annotations-6.0.6.Final.jar;C:\Users\AASTHA RAJPUT\.m2\repository\io\smallrye\jandex\3.1.2\jandex-3.1.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\fasterxml\classmate\1.6.0\classmate-1.6.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\bytebuddy\byte-buddy\1.14.13\byte-buddy-1.14.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\data\spring-data-jpa\3.2.5\spring-data-jpa-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\data\spring-data-commons\3.2.5\spring-data-commons-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-orm\6.1.6\spring-orm-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-tx\6.1.6\spring-tx-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\slf4j\slf4j-api\2.0.13\slf4j-api-2.0.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-aspects\6.1.6\spring-aspects-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.2.5\spring-boot-starter-test-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-test\3.2.5\spring-boot-test-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.2.5\spring-boot-test-autoconfigure-3.2.5.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\assertj\assertj-core\3.24.2\assertj-core-3.24.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\awaitility\awaitility\4.2.1\awaitility-4.2.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\mockito\mockito-core\5.7.0\mockito-core-5.7.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.13\byte-buddy-agent-1.14.13.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\mockito\mockito-junit-jupiter\5.7.0\mockito-junit-jupiter-5.7.0.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\skyscreamer\jsonassert\1.5.1\jsonassert-1.5.1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-core\6.1.6\spring-core-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-jcl\6.1.6\spring-jcl-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\springframework\spring-test\6.1.6\spring-test-6.1.6.jar;C:\Users\AASTHA RAJPUT\.m2\repository\org\xmlunit\xmlunit-core\2.9.1\xmlunit-core-2.9.1.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\AASTHA RAJPUT"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Users\AASTHA RAJPUT\.jdks\jdk-21"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\COLLEGE\Sem 3\Fundamentals of SDLC\Cinema ticket booking (SDF)"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\AASTHA RAJPUT\AppData\Local\Temp\surefire7958324714730522861\surefirebooter-20261126111213295_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-LTS"/>
+    <property name="user.name" value="AASTHA RAJPUT"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Microsoft-16059585"/>
+    <property name="localRepository" value="C:\Users\AASTHA RAJPUT\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/microsoft/openjdk/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\AASTHA~1\AppData\Local\Temp\"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="C:\COLLEGE\Sem 3\Fundamentals of SDLC\Cinema ticket booking (SDF)"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="26056"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\AASTHA RAJPUT\.jdks\jdk-21\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:/Users/AASTHA RAJPUT/.gemini/antigravity/bin;C:\Users\AASTHA RAJPUT\AppData\Roaming\Antigravity\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\MinGW\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Node.js;C:\Users\AASTHA RAJPUT\AppData\Local\nvm;C:\nvm4w\nodejs;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI\;C:\steghide;C:\kali-linux-2025.4-virtualbox-amd64;C:\challange;C:\Wireshark-4.6.3-x64.exe;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Users\AASTHA RAJPUT\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\AASTHA RAJPUT\AppData\Local\Programs\Python\Python314\;C:\Users\AASTHA RAJPUT\AppData\Local\Microsoft\WindowsApps;C:\Users\AASTHA RAJPUT\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\AASTHA RAJPUT\AppData\Local\Python\bin;C:\Users\AASTHA RAJPUT\AppData\Local\nvm;C:\nvm4w\nodejs;C:\Users\AASTHA RAJPUT\AppData\Roaming\npm;C:\Users\AASTHA RAJPUT\AppData\Local\GitHubDesktop\bin;C:\Users\AASTHA RAJPUT\AppData\Local\Programs\Antigravity\bin;C:\Users\AASTHA RAJPUT\AppData\Local\Programs\Ollama;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Microsoft"/>
+    <property name="java.vm.version" value="21.0.13.1+2-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[movie-booking] "/>
+  </properties>
+  <testcase name="testCalculateRefundPreview_Between2And24Hours_FiftyPercentRefund" classname="com.moviebooking.service.CancellationServiceTest" time="0.091">
+    <system-out><![CDATA[2026-11-26T11:12:27.760+05:30  INFO 26056 --- [movie-booking] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.moviebooking.service.CancellationServiceTest]: CancellationServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26T11:12:27.764+05:30  INFO 26056 --- [movie-booking] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.moviebooking.MovieBookingApplication for test class com.moviebooking.service.CancellationServiceTest
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url 
+    from
+        movies m1_0
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        theatres t1_0
+Hibernate: 
+    insert 
+    into
+        shows
+        (format, movie_id, price_per_seat, show_date, show_time, theatre_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        bookings
+        (booking_number, booking_time, customer_id, seat_numbers, show_id, status, total_amount, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+]]></system-out>
+  </testcase>
+  <testcase name="testCancel_LessThan2Hours_ThrowsException" classname="com.moviebooking.service.CancellationServiceTest" time="0.033">
+    <system-out><![CDATA[Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url 
+    from
+        movies m1_0
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        theatres t1_0
+Hibernate: 
+    insert 
+    into
+        shows
+        (format, movie_id, price_per_seat, show_date, show_time, theatre_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        bookings
+        (booking_number, booking_time, customer_id, seat_numbers, show_id, status, total_amount, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+]]></system-out>
+  </testcase>
+  <testcase name="testCalculateRefundPreview_LessThan2Hours_RefusesCancellation" classname="com.moviebooking.service.CancellationServiceTest" time="0.029">
+    <system-out><![CDATA[Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url 
+    from
+        movies m1_0
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        theatres t1_0
+Hibernate: 
+    insert 
+    into
+        shows
+        (format, movie_id, price_per_seat, show_date, show_time, theatre_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        bookings
+        (booking_number, booking_time, customer_id, seat_numbers, show_id, status, total_amount, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+]]></system-out>
+  </testcase>
+  <testcase name="testCancel_Success_FreesSeatsAndCreatesRefundRecord" classname="com.moviebooking.service.CancellationServiceTest" time="0.145">
+    <system-out><![CDATA[Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url 
+    from
+        movies m1_0
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        theatres t1_0
+Hibernate: 
+    insert 
+    into
+        shows
+        (format, movie_id, price_per_seat, show_date, show_time, theatre_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        bookings
+        (booking_number, booking_time, customer_id, seat_numbers, show_id, status, total_amount, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        tickets
+        (booking_id, movie_name, price, seat_numbers, status, ticket_number, timing, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    update
+        bookings 
+    set
+        booking_number=?,
+        booking_time=?,
+        customer_id=?,
+        seat_numbers=?,
+        show_id=?,
+        status=?,
+        total_amount=? 
+    where
+        id=?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.booking_id,
+        t1_0.movie_name,
+        t1_0.price,
+        t1_0.seat_numbers,
+        t1_0.status,
+        t1_0.ticket_number,
+        t1_0.timing 
+    from
+        tickets t1_0 
+    left join
+        bookings b1_0 
+            on b1_0.id=t1_0.booking_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.booking_id,
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t2_0.id,
+        t2_0.location,
+        t2_0.name,
+        t2_0.seating_columns,
+        t2_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount,
+        t1_0.movie_name,
+        t1_0.price,
+        t1_0.seat_numbers,
+        t1_0.status,
+        t1_0.ticket_number,
+        t1_0.timing 
+    from
+        tickets t1_0 
+    join
+        bookings b1_0 
+            on b1_0.id=t1_0.booking_id 
+    left join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    left join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t2_0 
+            on t2_0.id=s1_0.theatre_id 
+    where
+        t1_0.id=?
+Hibernate: 
+    update
+        tickets 
+    set
+        booking_id=?,
+        movie_name=?,
+        price=?,
+        seat_numbers=?,
+        status=?,
+        ticket_number=?,
+        timing=? 
+    where
+        id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.payment_type,
+        p1_0.amount,
+        p1_0.booking_id,
+        p1_0.method,
+        p1_0.status,
+        p1_0.card_holder_name,
+        p1_0.card_number,
+        p1_0.cvv,
+        p1_0.expiry_date,
+        p1_0.account_holder_name,
+        p1_0.bank_name,
+        p1_0.upi_id 
+    from
+        payments p1_0 
+    left join
+        bookings b1_0 
+            on b1_0.id=p1_0.booking_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    insert 
+    into
+        refunds
+        (booking_id, booking_number, cancellation_fee, movie_name, original_amount, policy_tier, processed_at, refund_amount, refund_method, refund_percentage, seat_numbers, status, ticket_id, ticket_number, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+Hibernate: 
+    select
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        shows s1_0 
+    join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        s1_0.id=?
+]]></system-out>
+  </testcase>
+  <testcase name="testCalculateRefundPreview_MoreThan24Hours_NinetyPercentRefund" classname="com.moviebooking.service.CancellationServiceTest" time="0.036">
+    <system-out><![CDATA[Hibernate: 
+    select
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number 
+    from
+        customers c1_0
+Hibernate: 
+    select
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url 
+    from
+        movies m1_0
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows 
+    from
+        theatres t1_0
+Hibernate: 
+    insert 
+    into
+        shows
+        (format, movie_id, price_per_seat, show_date, show_time, theatre_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        bookings
+        (booking_number, booking_time, customer_id, seat_numbers, show_id, status, total_amount, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        tickets
+        (booking_id, movie_name, price, seat_numbers, status, ticket_number, timing, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        tickets
+        (booking_id, movie_name, price, seat_numbers, status, ticket_number, timing, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.booking_number,
+        b1_0.booking_time,
+        b1_0.customer_id,
+        c1_0.id,
+        c1_0.address,
+        c1_0.email,
+        c1_0.name,
+        c1_0.password_hash,
+        c1_0.phone_number,
+        b1_0.seat_numbers,
+        b1_0.show_id,
+        s1_0.id,
+        s1_0.format,
+        s1_0.movie_id,
+        m1_0.id,
+        m1_0.description,
+        m1_0.genre,
+        m1_0.language,
+        m1_0.movie_name,
+        m1_0.poster_url,
+        m1_0.rating,
+        m1_0.trailer_url,
+        s1_0.price_per_seat,
+        s1_0.show_date,
+        s1_0.show_time,
+        s1_0.theatre_id,
+        t1_0.id,
+        t1_0.location,
+        t1_0.name,
+        t1_0.seating_columns,
+        t1_0.seating_rows,
+        b1_0.status,
+        b1_0.total_amount 
+    from
+        bookings b1_0 
+    join
+        customers c1_0 
+            on c1_0.id=b1_0.customer_id 
+    join
+        shows s1_0 
+            on s1_0.id=b1_0.show_id 
+    left join
+        movies m1_0 
+            on m1_0.id=s1_0.movie_id 
+    left join
+        theatres t1_0 
+            on t1_0.id=s1_0.theatre_id 
+    where
+        b1_0.id=?
+]]></system-out>
+  </testcase>
+</testsuite>

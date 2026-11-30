@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+    ============================================================================
+    FR number(s) implemented here: FR4 (Movie Search/Browse), FR8 (2D/3D), FR3 (Location), FR11 (Language)
+    Description: CinemaHub Home Page showcasing movie catalogue, live search bar (with 300ms debounce),
+                 hero banner, quick genre filters, and responsive movie cards with "Book Now" buttons.
+    ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaHub - Online Movie Ticket Booking System</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Cinema Theme Stylesheet -->
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+    <!-- Shared Header Injected dynamically by common.js -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero Banner (FR4: Search & Discovery, FR8: 2D & 3D Formats) -->
+    <section class="hero-banner">
+        <div class="hero-content" style="max-width: 820px; margin: 0 auto;">
+            <span class="badge badge-format" style="background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); margin-bottom: 0.75rem; display: inline-block;">
+                Requirement: FR4 (Search & Browse)
+            </span>
+            <h1 class="hero-title" data-i18n="hero_title" style="font-size: 2.4rem; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+                Experience Blockbusters on the Big Screen
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle" style="font-size: 1.05rem; color: #ffcccc; margin-bottom: 1.75rem;">
+                Browse movies by scrolling or search by title or genre with instant live filtering
+            </p>
+
+            <!-- Search Bar (FR4) -->
+            <div style="max-width: 580px; margin: 0 auto; position: relative;">
+                <input type="text" id="homeMovieSearchInput" class="form-control" 
+                       placeholder="Search movies by title or genre (e.g. Action, Sci-Fi, Kantara, Dune)..." 
+                       data-i18n-placeholder="search_placeholder"
+                       style="padding: 0.95rem 1.25rem; font-size: 1.05rem; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.3);"
+                       autocomplete="off">
+            </div>
+
+            <!-- Quick Genre Tags for One-Click Search (FR4) -->
+            <div style="margin-top: 1.25rem; display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span data-i18n="popular_genres" style="font-size: 0.85rem; color: #f3f4f6; align-self: center; font-weight: 600;">Popular Genres:</span>
+                <button type="button" class="btn-genre-quick" data-genre="" data-i18n="genre_all" style="background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">All</button>
+                <button type="button" class="btn-genre-quick" data-genre="Action" style="background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">Action</button>
+                <button type="button" class="btn-genre-quick" data-genre="Sci-Fi" style="background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">Sci-Fi</button>
+                <button type="button" class="btn-genre-quick" data-genre="Comedy" style="background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">Comedy</button>
+                <button type="button" class="btn-genre-quick" data-genre="Drama" style="background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.82rem; cursor: pointer;">Drama</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Movie Catalogue (FR4) -->
+    <main class="page-container" style="padding-top: 2rem;">
+        
+        <!-- Catalogue Title Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid #eee; padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+                <h2 class="page-title" style="margin-bottom: 0; font-size: 1.5rem;">🎥 <span data-i18n="heading_now_showing">Now Showing in Theatres</span></h2>
+                <p data-i18n="heading_now_showing_sub" style="color: #6b7280; font-size: 0.88rem; margin: 0;">Scroll to browse all movies or use search above</p>
+            </div>
+            <span id="moviesCount" style="color: var(--primary-red); font-weight: 700; font-size: 0.95rem;">
+                Loading movies...
+            </span>
+        </div>
+
+        <!-- Movie Grid populated dynamically by movies.js -->
+        <div id="movieGrid" class="movie-grid"></div>
+
+    </main>
+
+    <!-- Shared Footer Injected dynamically by common.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Application JavaScript Files -->
+    <script src="js/common.js?v=2"></script>
+    <script src="js/language.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/movies.js?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set active nav link
+            const link = document.getElementById('nav-movies');
+            if (link) link.classList.add('active');
+
+            // Quick genre tag handlers
+            const genreButtons = document.querySelectorAll('.btn-genre-quick');
+            genreButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const genre = this.getAttribute('data-genre');
+                    const searchInput = document.getElementById('homeMovieSearchInput');
+                    if (searchInput) searchInput.value = genre;
+                    MoviesModule.searchMovies(genre);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+com\moviebooking\service\CancellationServiceTest.class
+com\moviebooking\service\PaymentServiceTest.class
+com\moviebooking\service\AuthServiceTest.class
+com\moviebooking\service\SeatServiceTest.class

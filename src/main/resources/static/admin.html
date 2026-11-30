@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaHub - Admin Portal</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header (injected by common.js) -->
+    <div id="header-placeholder"></div>
+
+    <main class="main-content" style="max-width: 1100px; margin: 2rem auto; padding: 0 1rem;">
+
+        <!-- ============================================================ -->
+        <!-- STATE 1: Admin Login Card (Shown when admin is not signed in) -->
+        <!-- ============================================================ -->
+        <section id="adminLoginSection" style="max-width: 440px; margin: 3rem auto;">
+            <div class="card" style="padding: 2rem; box-shadow: var(--shadow-md); border-top: 4px solid var(--primary-red);">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">🔐</div>
+                    <h2 style="color: #1f2937; font-size: 1.4rem; font-weight: 800; margin: 0;">Admin Portal</h2>
+                    <p style="color: #6b7280; font-size: 0.88rem; margin-top: 4px;">UML Actor: Administrator</p>
+                </div>
+
+                <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 0.75rem; margin-bottom: 1.25rem; font-size: 0.82rem; color: #991b1b;">
+                    💡 <strong>Academic Demo Credentials:</strong><br>
+                    Username: <code style="font-weight: 700;">admin</code> &bull; Password: <code style="font-weight: 700;">admin123</code>
+                </div>
+
+                <form id="adminLoginForm" onsubmit="AdminModule.handleLogin(event)">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label" for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" class="form-control" value="admin" required placeholder="admin">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label class="form-label" for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" class="form-control" value="admin123" required placeholder="admin123">
+                    </div>
+
+                    <button type="submit" id="btnAdminLogin" class="btn-red" style="width: 100%; padding: 0.85rem; font-size: 1rem;">
+                        Log In to Admin Dashboard ➔
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- STATE 2: Admin Dashboard (Shown when admin is signed in) -->
+        <!-- ============================================================ -->
+        <section id="adminDashboardSection" style="display: none;">
+            
+            <!-- Top Dashboard Header & Logout -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h1 style="font-size: 1.6rem; font-weight: 800; color: #1f2937; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        🛠️ Cinema Administration Dashboard
+                    </h1>
+                    <p style="color: #6b7280; font-size: 0.88rem; margin: 4px 0 0 0;">
+                        Manage cinema catalogue releases and auditorium show schedules.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                    <span style="font-size: 0.88rem; background: #f3f4f6; padding: 0.4rem 0.8rem; border-radius: 9999px; font-weight: 600;">
+                        👤 Logged in as: <strong>admin</strong>
+                    </span>
+                    <button class="btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;" onclick="AdminModule.handleLogout()">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Operational Metrics Bar -->
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-label">Movies in Catalogue</div>
+                    <div id="statMovies" class="admin-stat-val">...</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-label">Scheduled Shows</div>
+                    <div id="statShows" class="admin-stat-val">...</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-label">Partner Theatres</div>
+                    <div id="statTheatres" class="admin-stat-val">...</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-label">Confirmed Bookings</div>
+                    <div id="statBookings" class="admin-stat-val">...</div>
+                </div>
+            </div>
+
+            <!-- NFR5.2: System Maintenance & Downtime Control -->
+            <div class="card" style="padding: 1.5rem; margin-bottom: 2rem; border-top: 4px solid #f59e0b; background: #fffdfa;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                            <span style="font-size: 1.3rem;">⚙️</span>
+                            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #1f2937;">
+                                System Maintenance & Downtime Control (NFR5.2)
+                            </h3>
+                            <span id="maintenanceStatusBadge" style="background: #ecfdf5; color: #047857; font-weight: 800; font-size: 0.78rem; padding: 0.2rem 0.65rem; border-radius: 9999px; border: 1px solid #a7f3d0;">
+                                OPERATIONAL
+                            </span>
+                        </div>
+                        <p style="color: #6b7280; font-size: 0.88rem; margin: 0;">
+                            When Downtime is <strong>ACTIVE</strong>: Payment API rejects requests (HTTP 503), the frontend Pay button is greyed out, and /api/health alerts users.
+                        </p>
+                    </div>
+
+                    <div>
+                        <button id="btnToggleMaintenance" class="btn-outline" style="padding: 0.65rem 1.25rem; font-size: 0.92rem; font-weight: 700; border-color: #d97706; color: #b45309;" onclick="AdminModule.handleToggleMaintenance()">
+                            Toggle Maintenance Downtime
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Administration Operations -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                
+                <!-- CARD 1: Add New Movie -->
+                <div class="card" style="padding: 1.5rem; border-top: 4px solid var(--primary-red);">
+                    <h3 style="margin-top: 0; font-size: 1.2rem; font-weight: 800; color: #1f2937; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem;">
+                        🎬 Add New Movie
+                    </h3>
+
+                    <form id="addMovieForm" onsubmit="AdminModule.handleAddMovie(event)">
+                        <div class="form-group" style="margin-bottom: 0.85rem;">
+                            <label class="form-label" for="movieName">Movie Title *</label>
+                            <input type="text" id="movieName" class="form-control" required placeholder="e.g. Gladiator II">
+                        </div>
+
+                        <div style="display: flex; gap: 0.85rem; margin-bottom: 0.85rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="movieGenre">Genre *</label>
+                                <select id="movieGenre" class="form-control" required>
+                                    <option value="Action">Action</option>
+                                    <option value="Sci-Fi">Sci-Fi</option>
+                                    <option value="Drama">Drama</option>
+                                    <option value="Comedy">Comedy</option>
+                                    <option value="Thriller">Thriller</option>
+                                    <option value="Horror">Horror</option>
+                                    <option value="Animation">Animation</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="movieLanguage">Language *</label>
+                                <select id="movieLanguage" class="form-control" required>
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                    <option value="Kannada">Kannada</option>
+                                    <option value="Tamil">Tamil</option>
+                                    <option value="Telugu">Telugu</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.85rem; margin-bottom: 0.85rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="movieFormat">Format Available *</label>
+                                <select id="movieFormat" class="form-control" required>
+                                    <option value="2D, 3D">Both 2D & 3D</option>
+                                    <option value="2D">2D Only</option>
+                                    <option value="3D">3D Only</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="movieRating">Initial Rating (1-5)</label>
+                                <input type="number" id="movieRating" class="form-control" step="0.1" min="1" max="5" value="4.5" required>
+                            </div>
+
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="movieDuration">Duration (Mins)</label>
+                                <input type="number" id="movieDuration" class="form-control" min="30" max="300" value="150" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0.85rem;">
+                            <label class="form-label" for="moviePosterUrl">Poster Image URL</label>
+                            <input type="url" id="moviePosterUrl" class="form-control" placeholder="https://images.unsplash.com/photo-..." value="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0.85rem;">
+                            <label class="form-label" for="movieTrailerUrl">Trailer YouTube URL</label>
+                            <input type="text" id="movieTrailerUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." value="https://www.youtube.com/watch?v=4rgYUipGJNo">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label class="form-label" for="movieSynopsis">Synopsis / Description</label>
+                            <textarea id="movieSynopsis" class="form-control" rows="3" placeholder="Brief storyline...">An epic cinematic adventure directed by Ridley Scott.</textarea>
+                        </div>
+
+                        <button type="submit" id="btnAddMovieBtn" class="btn-red" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
+                            ➕ Add Movie to Catalogue
+                        </button>
+                    </form>
+                </div>
+
+                <!-- CARD 2: Schedule New Show -->
+                <div class="card" style="padding: 1.5rem; border-top: 4px solid #059669;">
+                    <h3 style="margin-top: 0; font-size: 1.2rem; font-weight: 800; color: #1f2937; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem;">
+                        🎟️ Schedule New Show
+                    </h3>
+
+                    <form id="addShowForm" onsubmit="AdminModule.handleAddShow(event)">
+                        <div class="form-group" style="margin-bottom: 0.85rem;">
+                            <label class="form-label" for="showMovieSelect">Select Movie *</label>
+                            <select id="showMovieSelect" class="form-control" required>
+                                <option value="">Loading movie catalogue...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0.85rem;">
+                            <label class="form-label" for="showTheatreSelect">Select Theatre & Area *</label>
+                            <select id="showTheatreSelect" class="form-control" required>
+                                <option value="">Loading theatres...</option>
+                            </select>
+                        </div>
+
+                        <div style="display: flex; gap: 0.85rem; margin-bottom: 0.85rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="showDateInput">Screening Date *</label>
+                                <input type="date" id="showDateInput" class="form-control" required>
+                            </div>
+
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="showTimeInput">Show Time *</label>
+                                <input type="text" id="showTimeInput" class="form-control" placeholder="e.g. 07:30 PM" value="07:30 PM" required>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.85rem; margin-bottom: 1.25rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="showFormat">Screen Format *</label>
+                                <select id="showFormat" class="form-control" required>
+                                    <option value="2D">2D Experience</option>
+                                    <option value="3D">3D Experience</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="showPriceInput">Seat Price (INR) *</label>
+                                <input type="number" id="showPriceInput" class="form-control" min="50" max="1000" value="250" required>
+                            </div>
+
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label" for="showScreenInput">Auditorium / Screen</label>
+                                <input type="text" id="showScreenInput" class="form-control" value="Screen 1" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btnAddShowBtn" class="btn-red" style="width: 100%; padding: 0.85rem; font-size: 0.95rem; background: #059669;">
+                            📅 Schedule Theatre Screening
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Recent Shows Verification Table -->
+            <div class="card" style="padding: 1.5rem;">
+                <h3 style="margin-top: 0; font-size: 1.15rem; font-weight: 800; color: #1f2937; margin-bottom: 1rem;">
+                    📋 Catalogue Overview (Recently Active Shows)
+                </h3>
+                <div id="recentShowsContainer" style="overflow-x: auto;">
+                    <p style="color: #6b7280; font-size: 0.9rem;">Loading live catalogue shows...</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Shared Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

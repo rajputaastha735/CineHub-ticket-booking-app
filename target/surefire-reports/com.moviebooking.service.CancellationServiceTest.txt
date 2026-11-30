@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.moviebooking.service.CancellationServiceTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.372 s -- in com.moviebooking.service.CancellationServiceTest

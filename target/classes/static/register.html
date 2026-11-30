@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+    ============================================================================
+    FR number(s) implemented here: FR1 (New User Registration)
+    Description: Dedicated Customer Account Registration page.
+                 Includes responsive card layout, dark-red velvet cinema theme,
+                 real-time inline validation feedback for all fields, and
+                 automatic redirect to login.html on successful registration.
+    ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - CinemaHub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Cinema Theme Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header dynamically rendered by common.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="page-container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 2rem 1rem;">
+        <!-- Registration Form Card -->
+        <div class="form-card" style="max-width: 540px; width: 100%;">
+            
+            <!-- Form Title & Viva Context -->
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <span class="badge badge-format" style="background: var(--primary-red); color: #fff; margin-bottom: 0.5rem; display: inline-block;">
+                    Requirement: FR1
+                </span>
+                <h2 data-i18n="heading_register" style="color: var(--primary-red); font-size: 1.7rem; font-weight: 800; margin-bottom: 0.25rem;">
+                    Create Your Account
+                </h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Sign up to book cinema tickets in 2D & 3D, select seats, and pre-order snacks.
+                </p>
+            </div>
+
+            <!-- Customer Registration Form -->
+            <form id="registerForm" novalidate>
+                
+                <!-- 1. Full Name Field -->
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name <span style="color: #dc2626;">*</span></label>
+                    <input type="text" id="name" class="form-control" placeholder="e.g. Aastha Rajput" autocomplete="name" required>
+                    <div class="inline-error" id="nameError">Full name is required.</div>
+                </div>
+
+                <!-- 2. Email Address Field -->
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address (Login Username) <span style="color: #dc2626;">*</span></label>
+                    <input type="email" id="email" class="form-control" placeholder="e.g. aastha@example.com" autocomplete="email" required>
+                    <div class="inline-error" id="emailError">Please enter a valid email address.</div>
+                </div>
+
+                <!-- 3. Phone Number Field (UML: Phone_number) -->
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number (10 Digits) <span style="color: #dc2626;">*</span></label>
+                    <input type="tel" id="phone" class="form-control" placeholder="e.g. 9876543210" maxlength="10" autocomplete="tel" required>
+                    <div class="form-hint">Must be exactly 10 digits without spaces or country code.</div>
+                    <div class="inline-error" id="phoneError">Phone number must be exactly 10 digits.</div>
+                </div>
+
+                <!-- 4. Address Field (UML: Address) -->
+                <div class="form-group">
+                    <label class="form-label" for="address">Address & Area <span style="color: #dc2626;">*</span></label>
+                    <input type="text" id="address" class="form-control" placeholder="e.g. Ramaiah Campus, Mathikere, Bengaluru" required>
+                    <div class="inline-error" id="addressError">Please provide your area or delivery address.</div>
+                </div>
+
+                <!-- 5. Password Field -->
+                <div class="form-group">
+                    <label class="form-label" for="password">Create Password <span style="color: #dc2626;">*</span></label>
+                    <input type="password" id="password" class="form-control" placeholder="At least 6 characters" autocomplete="new-password" required>
+                    <div class="form-hint">Minimum 6 characters. Encrypted via SHA-256 before storage.</div>
+                    <div class="inline-error" id="passwordError">Password must be at least 6 characters long.</div>
+                </div>
+
+                <!-- 6. Confirm Password Field -->
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password <span style="color: #dc2626;">*</span></label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" autocomplete="new-password" required>
+                    <div class="inline-error" id="confirmPasswordError">Passwords do not match.</div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="btn-red" data-i18n="nav_register" style="width: 100%; padding: 0.85rem; font-size: 1.05rem; margin-top: 1rem;">
+                    Complete Registration (FR1)
+                </button>
+            </form>
+
+            <!-- Link to Login -->
+            <div style="text-align: center; margin-top: 1.5rem; font-size: 0.92rem; color: #6b7280;">
+                Already registered? 
+                <a href="login.html" style="color: var(--primary-red); font-weight: 700; text-decoration: none;">
+                    Sign in to your account &rarr;
+                </a>
+            </div>
+
+            <!-- Viva Educational Note -->
+            <div style="margin-top: 1.5rem; padding: 0.75rem; background: #fff8f8; border: 1px dashed #fca5a5; border-radius: var(--radius-sm); font-size: 0.8rem; color: #7f1d1d;">
+                <strong>Viva Note (FR1):</strong> Passwords are never stored in plain text. When submitted, the backend computes a 256-bit hash using standard Java <code>MessageDigest</code> SHA-256.
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Shared Footer dynamically rendered by common.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Application JavaScript Files -->
+    <script src="js/common.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

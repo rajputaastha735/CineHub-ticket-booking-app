@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+    ============================================================================
+    FR number(s) implemented here: FR5 (Seats Selection & Quota), FR6 (Show Time Selection), FR3 (Location)
+    Description: Show times schedule and visual auditorium seat map selection screen.
+    ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Show & Seats - CinemaHub</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header Injected by common.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="page-container">
+        <!-- Selected Movie Banner -->
+        <div class="card" id="bookingMovieBanner" style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+            <p style="color: #6b7280;">Loading movie details...</p>
+        </div>
+
+        <!-- Step 1: Show Times Selection (FR6) -->
+        <div style="margin-bottom: 2rem;">
+            <h2 class="page-title" style="font-size: 1.4rem;">1. Select Cinema Theatre & Show Time (FR6)</h2>
+            <div id="showsContainer"></div>
+        </div>
+
+        <!-- Step 2: Visual Seat Selection (FR5) -->
+        <div class="card" id="seatSelectionCard">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <div>
+                    <span class="badge badge-format" style="background: var(--primary-red); color: #fff; margin-bottom: 0.25rem; display: inline-block;">
+                        Requirement: FR5 (Select Number of Seats & Seat Grid)
+                    </span>
+                    <h2 class="page-title" style="font-size: 1.4rem; margin: 0;">2. Select Number of Seats & Choose Positions</h2>
+                </div>
+                <div id="selectedShowBadge" style="display: none; background: #fee2e2; color: var(--primary-red); padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700;">
+                    Screening: <span id="badgeShowTime">--</span>
+                </div>
+            </div>
+            <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 1.25rem;">
+                First pick how many tickets you need (1 to 10), then select your preferred seats on the interactive layout below.
+            </p>
+
+            <!-- FR5: "How many seats?" Picker (1 to 10) -->
+            <div class="seat-count-picker-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+                    <div>
+                        <strong style="color: #1f2937; font-size: 1.05rem;">🎟️ <span data-i18n="how_many_seats">How many seats?</span></strong>
+                        <span style="color: #6b7280; font-size: 0.85rem; margin-left: 0.5rem;">(Choose between 1 and 10 tickets)</span>
+                    </div>
+                    <span id="seatQuotaBadge" class="quota-badge">Booking: 2 Seats</span>
+                </div>
+                <div class="seat-count-btn-row" id="seatCountButtons">
+                    <!-- Number buttons 1 to 10 rendered by SeatsModule.initSeatCountPicker -->
+                </div>
+            </div>
+
+            <!-- NFR2 SLA Warning: Displayed if seat layout loading takes > 30 seconds -->
+            <div id="seatMapSlaWarning" class="seat-sla-warning">
+                <span style="font-size: 1.4rem;">⏳</span>
+                <div>
+                    <strong style="display: block; margin-bottom: 2px;">Loading is taking longer than usual (> 30 seconds)</strong>
+                    <span>We are retrieving live seat reservations and verifying auditorium availability under heavy traffic. Please wait a moment...</span>
+                </div>
+            </div>
+
+            <!-- Seat Map rendered by seats.js -->
+            <div id="seatMapContainer">
+                <p style="text-align: center; color: #6b7280; padding: 2.5rem 1rem;">
+                    👆 Please choose a cinema theatre & show timing above to view auditorium seats.
+                </p>
+            </div>
+
+            <!-- Refreshments Panel (matches "Add Refreshment" activity in Activity Diagram) -->
+            <div id="refreshmentSection" style="margin-top: 2rem; border-top: 2px dashed #e5e7eb; padding-top: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <h3 style="font-size: 1.15rem; font-weight: 800; color: #1f2937; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                            🍿 <span data-i18n="heading_refreshments">Add Refreshments</span>
+                            <span style="font-size: 0.72rem; background: #fef2f2; color: var(--primary-red); padding: 0.2rem 0.55rem; border-radius: 9999px; font-weight: 700;">
+                                UML Activity: Add Refreshment
+                            </span>
+                        </h3>
+                        <p style="color: #6b7280; font-size: 0.85rem; margin: 4px 0 0 0;">
+                            Grab movie snacks & beverages delivered directly to your auditorium seat!
+                        </p>
+                    </div>
+                    <div id="refreshmentSummaryBadge" style="font-size: 0.88rem; font-weight: 700; color: #059669; background: #ecfdf5; padding: 0.4rem 0.85rem; border-radius: 6px; border: 1px solid #a7f3d0;">
+                        Snacks Total: Rs. 0
+                    </div>
+                </div>
+
+                <!-- Refreshment Cards Grid populated by seats.js -->
+                <div id="refreshmentGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem;">
+                    <p style="color: #9ca3af; font-size: 0.85rem;">Loading cinema snacks...</p>
+                </div>
+            </div>
+
+            <!-- Seat Selection Summary Bar -->
+            <div style="border-top: 2px solid #eee; padding-top: 1.25rem; margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <div style="font-size: 1.05rem; font-weight: 700;">
+                        Seats Selected: <span id="selectedSeatCount" style="color: var(--primary-red);">0 / 2</span>
+                    </div>
+                    <div style="font-size: 0.88rem; color: #6b7280; margin-top: 3px;">
+                        Seat Codes: <span id="selectedSeatList" style="font-weight: 600; color: #1f2937;">None</span>
+                    </div>
+                    <div id="refreshmentSummaryText" style="font-size: 0.85rem; color: #059669; margin-top: 3px; font-weight: 600; display: none;">
+                        🍿 Snacks: <span id="selectedRefreshmentList">None</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1.5rem;">
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.82rem; color: #6b7280; margin-bottom: 2px;">
+                            Seats: <span id="breakdownTicketTotal">Rs. 0</span> + Snacks: <span id="breakdownFoodTotal" style="color: #059669;">Rs. 0</span>
+                        </div>
+                        <span data-i18n="label_total_price" style="font-size: 0.82rem; color: #6b7280; display: block;">Total Payable</span>
+                        <span id="selectedTotalPrice" style="font-size: 1.4rem; font-weight: 800; color: var(--primary-red);">Rs. 0</span>
+                    </div>
+                    <button id="btnProceedPayment" class="btn-red" style="padding: 0.8rem 1.8rem; font-size: 1rem;" disabled onclick="SeatsModule.proceedToCheckout()">
+                        Select 2 Seats to Proceed ➔
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Shared Footer Injected by common.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/shows.js"></script>
+    <script src="js/seats.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Requirement FR2: Block booking pages when not logged in (redirect to login.html)
+            if (!Common.requireAuth('Please sign in to book movie tickets.')) {
+                return;
+            }
+
+            // Initialize the 1 to 10 seat count buttons
+            SeatsModule.initSeatCountPicker('seatCountButtons');
+
+            // Initialize Cinema Refreshments (matches UML Activity "Add Refreshment")
+            SeatsModule.loadRefreshments('refreshmentGrid');
+
+            const params = new URLSearchParams(window.location.search);
+            const movieId = params.get('movieId') || '1';
+            const showId = params.get('showId') || sessionStorage.getItem('selectedShowId');
+
+            if (showId) {
+                ShowsModule.selectedShowId = showId;
+            }
+
+            // Load movie header banner
+            Common.apiCall('/api/movies/' + movieId)
+                .then(function(movie) {
+                    document.getElementById('bookingMovieBanner').innerHTML = `
+                        <img src="${movie.posterUrl}" alt="${movie.movieName}" style="width: 75px; height: 110px; object-fit: cover; border-radius: var(--radius-sm);" onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600'">
+                        <div>
+                            <h2 style="color: var(--primary-red); margin-bottom: 0.2rem;">${movie.movieName}</h2>
+                            <p style="color: #6b7280; font-size: 0.9rem;">${movie.language} • ${movie.genre} • ⭐ ${movie.rating} / 5</p>
+                            <span style="background: #fef2f2; color: var(--primary-red); font-size: 0.82rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">
+                                Select Auditorium Seats Below
+                            </span>
+                        </div>
+                    `;
+                });
+
+            // Load shows and setup callback to load seat map
+            ShowsModule.loadShowsForMovie(movieId, 'showsContainer', function(selectedShowId) {
+                SeatsModule.loadSeatMap(selectedShowId, 'seatMapContainer');
+            });
+
+            // If a showId was already known, load its seats immediately
+            if (showId) {
+                SeatsModule.loadSeatMap(showId, 'seatMapContainer');
+            }
+
+            // Listen for location changes in header (FR3)
+            const reloadShows = function() {
+                ShowsModule.loadShowsForMovie(movieId, 'showsContainer', function(selectedShowId) {
+                    SeatsModule.loadSeatMap(selectedShowId, 'seatMapContainer');
+                });
+            };
+            window.addEventListener('cityChanged', reloadShows);
+            window.addEventListener('locationChanged', reloadShows);
+        });
+    </script>
+</body>
+</html>

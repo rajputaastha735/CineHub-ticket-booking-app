@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+    <!-- Cinema Clapperboard / Film Favicon -->
+    <defs>
+        <linearGradient id="clapperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8B0000" />
+            <stop offset="100%" stop-color="#550000" />
+        </linearGradient>
+        <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#f3f4f6" />
+        </linearGradient>
+    </defs>
+    <!-- Background Circle -->
+    <rect width="64" height="64" rx="14" fill="url(#clapperGrad)" />
+    <!-- Clapperboard Body -->
+    <rect x="10" y="26" width="44" height="28" rx="4" fill="#1e1e1e" stroke="#ffffff" stroke-width="2" />
+    <!-- Clapper Top Stick (Tilted) -->
+    <g transform="rotate(-12 10 24)">
+        <rect x="8" y="16" width="48" height="10" rx="3" fill="#121212" stroke="#ffffff" stroke-width="2" />
+        <!-- White Stripes on Top Stick -->
+        <polygon points="12,17 18,17 12,25 6,25" fill="url(#stripeGrad)" />
+        <polygon points="22,17 28,17 22,25 16,25" fill="url(#stripeGrad)" />
+        <polygon points="32,17 38,17 32,25 26,25" fill="url(#stripeGrad)" />
+        <polygon points="42,17 48,17 42,25 36,25" fill="url(#stripeGrad)" />
+    </g>
+    <!-- Reel Star Icon inside body -->
+    <circle cx="32" cy="40" r="7" fill="#8B0000" stroke="#ffcccc" stroke-width="1.5" />
+    <circle cx="32" cy="40" r="2.5" fill="#ffffff" />
+</svg>
